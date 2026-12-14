@@ -1,0 +1,19 @@
+# Local environment & cryptographic secrets
+config/.env
+storage/.qr_secret.key
+*.key
+*.pem
+
+# Uploaded documents & staged files (preserve .htaccess access rules)
+storage/vault/*
+!storage/vault/.htaccess
+storage/staging/*
+!storage/staging/.htaccess
+
+# Runtime logs, caches & OS/IDE files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

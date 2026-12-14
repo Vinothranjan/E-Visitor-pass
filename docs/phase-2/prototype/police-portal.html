@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVMS Police Portal Prototype (PP-01 to PP-14)</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portals.css">
+</head>
+<body>
+  <div class="proto-bar">
+    <div>
+      <span class="proto-bar__label">Police Portal Prototype</span>
+      <span style="margin-left:8px; opacity:.85;">Gate Security Terminal (M-8 to M-12)</span>
+    </div>
+    <div class="proto-bar__controls">
+      <button type="button" class="proto-pill" data-go-screen="PP-01">PP-01 Login</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-02">PP-02 Officer Reg</button>
+      <button type="button" class="proto-pill is-active" data-go-screen="PP-03">PP-03 Dashboard</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-05">PP-05/07 Scanner</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-06">PP-06 Cam Perm</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-08-IN">PP-08/10 Entry (IN)</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-08-OUT">PP-08/11 Exit (OUT)</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-12">PP-12 Invalid Pass</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-13">PP-13 Scan Failure</button>
+      <button type="button" class="proto-pill" data-go-screen="PP-14">PP-14 My Scans</button>
+      <a href="index.html" class="proto-pill">All Portals</a>
+    </div>
+  </div>
+
+  <header class="police-nav-strip">
+    <div class="police-nav-strip__inner">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-crest" style="width:36px; height:36px;" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">Court Gate Security Terminal</div>
+          <div style="font-size:12px; color:#cbd5e1;">SI Vikram Verma (<span class="mono">POL-4108</span>) · Active Gate: <strong>Main Gate 1</strong></div>
+        </div>
+      </div>
+      <nav class="police-tabs" aria-label="Police Portal Navigation">
+        <button type="button" class="police-tab" data-go-screen="PP-03">Dashboard</button>
+        <button type="button" class="police-tab" data-go-screen="PP-05">QR Scanner (M-9)</button>
+        <button type="button" class="police-tab" data-go-screen="PP-14">My Scan History (M-12)</button>
+        <button type="button" class="police-tab" data-go-screen="PP-04">Profile</button>
+        <button type="button" class="police-tab" data-go-screen="PP-01">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PP-01: POLICE LOGIN (M-8) -->
+  <section id="PP-01" class="proto-screen">
+    <main class="police-main" style="max-width:460px; margin-top: var(--space-10);">
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Police Portal Sign In (M-8)</h1>
+            <p class="cvms-card__subtitle">Gate verification accounts must be verified and activated by an Administrator.</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap: var(--space-4);">
+          <div class="cvms-field"><label class="cvms-label">Service Badge No. or Official Email *</label><input class="cvms-input mono" type="text" value="POL-4108"></div>
+          <div class="cvms-field"><label class="cvms-label">Password *</label><input class="cvms-input" type="password" value="••••••••••"></div>
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="PP-03">Sign In to Gate Terminal</button>
+          <div style="display:flex; justify-content:space-between; font-size:var(--text-sm);">
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="PP-02">Register Officer Request</button>
+            <a href="visitor-portal.html" class="cvms-btn cvms-btn--secondary cvms-btn--sm">Visitor Home</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-02: POLICE REGISTRATION REQUEST (M-8) -->
+  <section id="PP-02" class="proto-screen">
+    <main class="police-main" style="max-width:680px;">
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Police Officer Account Request (M-8)</h1>
+            <p class="cvms-card__subtitle">Requires Admin approval (M-19) before login or QR scanning is enabled.</p>
+          </div>
+          <span class="cvms-badge cvms-badge--warn">Admin Activation Gate</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: var(--space-4);">
+          <div class="cvms-field"><label class="cvms-label">Officer Full Name *</label><input class="cvms-input" type="text" placeholder="Constable A. Deshmukh"></div>
+          <div class="cvms-field"><label class="cvms-label">Service / Badge Number *</label><input class="cvms-input mono" type="text" placeholder="POL-4219"></div>
+          <div class="cvms-field"><label class="cvms-label">Rank *</label><input class="cvms-input" type="text" placeholder="Sub-Inspector / Head Constable"></div>
+          <div class="cvms-field"><label class="cvms-label">Station / Court Security Unit *</label><input class="cvms-input" type="text" placeholder="Court Security Platoon B"></div>
+          <div class="cvms-field"><label class="cvms-label">Official Email *</label><input class="cvms-input" type="email" placeholder="a.deshmukh@police.gov.in"></div>
+          <div class="cvms-field"><label class="cvms-label">Mobile Number *</label><input class="cvms-input mono" type="tel" placeholder="9870001122"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="PP-01">Back to Login</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" onclick="alert('Prototype: Officer request queued in M-19 Police Management as PENDING_VERIFICATION')">Submit Officer Request</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-03: POLICE DASHBOARD (M-8) -->
+  <section id="PP-03" class="proto-screen is-active">
+    <main class="police-main">
+      <div class="cvms-card cvms-card--status-info" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-4); margin-bottom: var(--space-5);">
+        <div>
+          <h1 style="margin:0; font-size: var(--text-h1);">Gate Duty Workstation</h1>
+          <p style="margin:4px 0 0; color:var(--color-slate-600);">Confirm active campus gate before scanning visitor QR passes.</p>
+        </div>
+        <div style="display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap;">
+          <select class="cvms-select" style="width:auto;" aria-label="Active Gate">
+            <option>Main Gate 1 (Public Entry/Exit)</option>
+            <option>East Gate 2 (Litigant &amp; Counsel)</option>
+          </select>
+          <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--gate" data-go-screen="PP-05">Open QR Gate Scanner</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: var(--space-5);">
+        <div class="kpi-card"><div class="meta-label">My Scans Today</div><div class="kpi-card__value">142</div><span class="cvms-badge cvms-badge--neutral">Own Account Only</span></div>
+        <div class="kpi-card"><div class="meta-label">Entries Confirmed (IN)</div><div class="kpi-card__value" style="color:var(--status-success-fg);">89</div><span class="cvms-badge cvms-badge--success">Verified</span></div>
+        <div class="kpi-card"><div class="meta-label">Exits Confirmed (OUT)</div><div class="kpi-card__value" style="color:var(--status-info-fg);">48</div><span class="cvms-badge cvms-badge--info">Closed</span></div>
+        <div class="kpi-card"><div class="meta-label">Rejected / Failed Scans</div><div class="kpi-card__value" style="color:var(--status-danger-fg);">5</div><span class="cvms-badge cvms-badge--danger">Recorded</span></div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <h2 class="cvms-card__title">My Recent Gate Scans</h2>
+          <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="PP-14">View Full Personal History (M-12)</button>
+        </div>
+        <div class="cvms-table-wrap">
+          <table class="cvms-table">
+            <thead><tr><th>Time</th><th>Pass ID</th><th>Visitor</th><th>Direction</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">11:54:12</td><td class="mono">CVP-20261212-8F3K9</td><td>Rajesh Kulkarni</td><td><span class="cvms-badge cvms-badge--success">IN</span></td><td>Confirmed (Identity Verified)</td></tr>
+              <tr><td class="mono">11:49:03</td><td class="mono">CVP-20261212-4A11B</td><td>Ananya Sharma</td><td><span class="cvms-badge cvms-badge--info">OUT</span></td><td>Confirmed Exit</td></tr>
+              <tr><td class="mono">11:42:18</td><td class="mono">CVP-20261210-1C88D</td><td>Unknown / Expired</td><td><span class="cvms-badge cvms-badge--danger">REJECTED</span></td><td>Failed — Expired Pass</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-04: POLICE PROFILE (M-8) -->
+  <section id="PP-04" class="proto-screen">
+    <main class="police-main" style="max-width:640px;">
+      <div class="cvms-card">
+        <div class="cvms-card__header"><h1 class="cvms-card__title">Officer Profile &amp; Password (M-8)</h1></div>
+        <div class="grid-2" style="margin-bottom: var(--space-5); font-size: var(--text-sm);">
+          <div><strong>Name:</strong> SI Vikram Verma</div>
+          <div><strong>Badge No:</strong> <span class="mono">POL-4108</span></div>
+          <div><strong>Unit:</strong> District Court Security Cell</div>
+          <div><strong>Account Status:</strong> <span class="cvms-badge cvms-badge--success">ACTIVE</span></div>
+        </div>
+        <div class="cvms-field" style="margin-bottom: var(--space-3);"><label class="cvms-label">Current Password *</label><input class="cvms-input" type="password"></div>
+        <div class="cvms-field" style="margin-bottom: var(--space-4);"><label class="cvms-label">New Password *</label><input class="cvms-input" type="password"></div>
+        <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="PP-03">Update Password</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-05 / PP-07: QR SCANNER READY & ACTIVE SCANNING (M-9) -->
+  <section id="PP-05" class="proto-screen">
+    <main class="police-main">
+      <div class="grid-2" style="gap: var(--space-6);">
+        <div class="cvms-card">
+          <div class="cvms-card__header">
+            <h1 class="cvms-card__title">Live Camera QR Scanner (PP-07)</h1>
+            <span class="cvms-badge cvms-badge--success">Camera Active</span>
+          </div>
+          <div class="scanner-viewfinder">
+            <div class="scanner-reticle">
+              <div class="scanner-line"></div>
+              <span style="font-size:var(--text-xs); color:#cbd5e1;">Align Visitor QR Here</span>
+            </div>
+            <div style="font-size: var(--text-sm);">Gate: <strong>Main Gate 1</strong> · Auto-validates via M-26</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top: var(--space-4);">
+            <button type="button" class="cvms-btn cvms-btn--success cvms-btn--sm" data-go-screen="PP-08-IN">Simulate Valid Scan (IN)</button>
+            <button type="button" class="cvms-btn cvms-btn--info cvms-btn--sm" data-go-screen="PP-08-OUT">Simulate Inside Scan (OUT)</button>
+            <button type="button" class="cvms-btn cvms-btn--danger cvms-btn--sm" data-go-screen="PP-12">Simulate Expired/Invalid</button>
+          </div>
+        </div>
+
+        <div class="cvms-card">
+          <div class="cvms-card__header">
+            <h2 class="cvms-card__title">USB Scanner &amp; Manual Pass Lookup (PP-05)</h2>
+          </div>
+          <div class="cvms-field" style="margin-bottom: var(--space-4);">
+            <label class="cvms-label">USB 2D Scanner Focus Box / Pass ID</label>
+            <input class="cvms-input mono" type="text" placeholder="Scan QR or type CVP-YYYYMMDD-XXXXXX">
+            <span class="cvms-hint">USB handheld scanners auto-submit decoded token directly into M-26 validation.</span>
+          </div>
+          <button type="button" class="cvms-btn cvms-btn--primary" style="width:100%; margin-bottom: var(--space-4);" data-go-screen="PP-08-IN">Validate Pass Token</button>
+          <button type="button" class="cvms-btn cvms-btn--secondary" style="width:100%;" data-go-screen="PP-06">Preview Camera Permission Screen (PP-06)</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-06: CAMERA PERMISSION SCREEN (M-9) -->
+  <section id="PP-06" class="proto-screen">
+    <main class="police-main" style="max-width:620px;">
+      <div class="cvms-card" style="text-align:center; padding: var(--space-10) var(--space-6);">
+        <h1 style="margin:0 0 var(--space-2);">Camera Access Required for QR Scanning</h1>
+        <p style="color: var(--color-slate-600); margin:0 auto var(--space-5); max-width: 460px;">Allow browser camera access so this gate terminal can scan visitor passes. Camera frames are processed locally to decode QR tokens and never recorded.</p>
+        <div style="display:flex; justify-content:center; gap: var(--space-3); flex-wrap:wrap;">
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="PP-05">Allow Camera Access</button>
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="PP-05">Use USB Scanner Instead</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-08 / PP-09 / PP-10: VISITOR INFO + ENTRY VERIFICATION (IN) -->
+  <section id="PP-08-IN" class="proto-screen">
+    <main class="police-main">
+      <div class="gate-banner gate-banner--in">
+        <div>
+          <span class="cvms-badge cvms-badge--success" style="margin-bottom:6px;">PASS VALID · NO OPEN ENTRY RECORD</span>
+          <h1 style="margin:0; font-size: var(--text-h1);">ELIGIBLE FOR CAMPUS ENTRY (IN)</h1>
+        </div>
+        <span class="mono" style="font-weight:700; font-size:1.1rem;">CVP-20261212-8F3K9</span>
+      </div>
+
+      <div class="grid-2" style="gap: var(--space-6);">
+        <div class="cvms-card">
+          <div class="cvms-card__header"><h2 class="cvms-card__title">Visitor Information (PP-08)</h2></div>
+          <div class="pass-meta-grid">
+            <div><div class="meta-label">Visitor Name</div><div class="meta-val">Rajesh Kulkarni</div></div>
+            <div><div class="meta-label">Category &amp; Purpose</div><div class="meta-val">Litigant · Case Hearing</div></div>
+            <div><div class="meta-label">Masked Gov ID</div><div class="meta-val mono">XXXX-XXXX-4821</div></div>
+            <div><div class="meta-label">Case Verification</div><div class="meta-val"><span class="cvms-badge cvms-badge--success">Officially Verified CNR</span></div></div>
+            <div><div class="meta-label">Valid Date</div><div class="meta-val mono">2026-12-12</div></div>
+            <div><div class="meta-label">Current Campus Status</div><div class="meta-val">Outside Campus</div></div>
+          </div>
+        </div>
+
+        <div class="cvms-card">
+          <div class="cvms-card__header"><h2 class="cvms-card__title">Physical Identity Verification (PP-09 / PP-10)</h2></div>
+          <label class="cvms-check" style="margin-bottom: var(--space-4);">
+            <input type="checkbox" id="policeInCheck">
+            <span><strong>I have physically verified</strong> the visitor's original government ID matches Rajesh Kulkarni (<span class="mono">XXXX-XXXX-4821</span>).</span>
+          </label>
+          <div class="cvms-field" style="margin-bottom: var(--space-4);">
+            <label class="cvms-label">Optional Gate Remarks</label>
+            <input class="cvms-input" type="text" placeholder="Optional gate observation...">
+          </div>
+          <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+            <button type="button" id="btnConfirmIn" class="cvms-btn cvms-btn--success cvms-btn--gate" disabled data-go-screen="PP-10-DONE">CONFIRM ENTRY (IN)</button>
+            <button type="button" class="cvms-btn cvms-btn--danger-outline" data-go-screen="PP-13">Reject Entry — Identity Mismatch</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-10 DONE -->
+  <section id="PP-10-DONE" class="proto-screen">
+    <main class="police-main" style="max-width:680px;">
+      <div class="cvms-card cvms-card--status-success" style="text-align:center; padding: var(--space-10) var(--space-6);">
+        <span class="cvms-badge cvms-badge--success" style="margin-bottom: var(--space-3);">M-10 ENTRY COMMITTED</span>
+        <h1 style="margin:0 0 var(--space-2); color:var(--status-success-fg);">ENTRY CONFIRMED (IN)</h1>
+        <p style="color:var(--color-slate-700);"><strong>Rajesh Kulkarni</strong> (<span class="mono">CVP-20261212-8F3K9</span>) entered <strong>Main Gate 1</strong> at <span class="mono">12:04:19</span>. Live Campus Occupancy updated.</p>
+        <div style="display:flex; justify-content:center; gap:var(--space-3); margin-top: var(--space-5);">
+          <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--gate" data-go-screen="PP-05">Scan Next Visitor</button>
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="PP-14">View My Scan History</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-08 / PP-11: EXIT VERIFICATION (OUT) -->
+  <section id="PP-08-OUT" class="proto-screen">
+    <main class="police-main">
+      <div class="gate-banner gate-banner--out">
+        <div>
+          <span class="cvms-badge cvms-badge--info" style="margin-bottom:6px;">SAME QR SCANNED · OPEN IN RECORD DETECTED</span>
+          <h1 style="margin:0; font-size: var(--text-h1);">VISITOR ALREADY INSIDE — CONFIRM EXIT (OUT)</h1>
+        </div>
+        <span class="mono" style="font-weight:700; font-size:1.1rem;">Entered: 10:15:08 · Stay: 01h 50m</span>
+      </div>
+
+      <div class="grid-2" style="gap: var(--space-6);">
+        <div class="cvms-card">
+          <div class="cvms-card__header"><h2 class="cvms-card__title">Visitor &amp; Entry Record Summary</h2></div>
+          <div class="pass-meta-grid">
+            <div><div class="meta-label">Visitor Name</div><div class="meta-val">Ananya Sharma</div></div>
+            <div><div class="meta-label">Category</div><div class="meta-val">Others · Court Observer</div></div>
+            <div><div class="meta-label">Entry Gate</div><div class="meta-val">Main Gate 1</div></div>
+            <div><div class="meta-label">Entry Time</div><div class="meta-val mono">10:15:08</div></div>
+          </div>
+        </div>
+
+        <div class="cvms-card">
+          <div class="cvms-card__header"><h2 class="cvms-card__title">Exit Identity Confirmation (PP-11)</h2></div>
+          <label class="cvms-check" style="margin-bottom: var(--space-4);">
+            <input type="checkbox" id="policeOutCheck">
+            <span><strong>I confirm</strong> the departing visitor matches Ananya Sharma and this QR pass.</span>
+          </label>
+          <div style="display:flex; flex-direction:column; gap: var(--space-3);">
+            <button type="button" id="btnConfirmOut" class="cvms-btn cvms-btn--info cvms-btn--gate" disabled data-go-screen="PP-11-DONE">CONFIRM EXIT (OUT)</button>
+            <button type="button" class="cvms-btn cvms-btn--danger-outline" data-go-screen="PP-13">Flag Exit Discrepancy</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-11 DONE -->
+  <section id="PP-11-DONE" class="proto-screen">
+    <main class="police-main" style="max-width:680px;">
+      <div class="cvms-card cvms-card--status-info" style="text-align:center; padding: var(--space-10) var(--space-6);">
+        <span class="cvms-badge cvms-badge--info" style="margin-bottom: var(--space-3);">M-11 EXIT COMMITTED</span>
+        <h1 style="margin:0 0 var(--space-2); color:var(--status-info-fg);">EXIT CONFIRMED (OUT)</h1>
+        <p style="color:var(--color-slate-700);"><strong>Ananya Sharma</strong> exited <strong>Main Gate 1</strong> at <span class="mono">12:05:44</span> (Campus Stay: <span class="mono">01h 50m</span>). Duplicate exit scans now blocked.</p>
+        <div style="display:flex; justify-content:center; gap:var(--space-3); margin-top: var(--space-5);">
+          <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--gate" data-go-screen="PP-05">Scan Next Visitor</button>
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="PP-14">View My Scan History</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-12: INVALID / EXPIRED / CANCELLED / DUPLICATE PASS -->
+  <section id="PP-12" class="proto-screen">
+    <main class="police-main" style="max-width:700px;">
+      <div class="gate-banner gate-banner--invalid">
+        <div>
+          <span class="cvms-badge cvms-badge--danger" style="margin-bottom:6px;">M-26 VALIDATION FAILED · SCAN RECORDED</span>
+          <h1 style="margin:0; font-size: var(--text-h1);">PASS REJECTED — DO NOT ADMIT</h1>
+        </div>
+        <span class="mono" style="font-weight:700;">ERR: PASS_EXPIRED / CANCELLED</span>
+      </div>
+      <div class="cvms-card">
+        <p style="margin-top:0;"><strong>Rejection Reason:</strong> Pass <span class="mono">CVP-20261210-1C88D</span> expired on <span class="mono">2026-12-10</span> (or was cancelled by Administrator / duplicate scan attempted). This failed scan event has been recorded automatically in scan logs.</p>
+        <div style="display:flex; gap: var(--space-3);">
+          <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--gate" data-go-screen="PP-05">Scan Next Visitor</button>
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="PP-14">Verify in My Scan History</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-13: SCAN FAILURE / ID MISMATCH -->
+  <section id="PP-13" class="proto-screen">
+    <main class="police-main" style="max-width:700px;">
+      <div class="cvms-card cvms-card--status-danger">
+        <div class="cvms-card__header">
+          <h1 class="cvms-card__title" style="color:var(--status-danger-fg);">Entry Denied / Scan Failure Logged (PP-13)</h1>
+          <span class="cvms-badge cvms-badge--danger">FAILED SCAN RECORDED</span>
+        </div>
+        <p>Physical identity verification failed (ID mismatch) OR gate server connection failed. Visitor has NOT been admitted, and the failed verification event has been persisted to scan &amp; audit logs.</p>
+        <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--gate" data-go-screen="PP-05">Return to QR Scanner</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- PP-14: PERSONAL SCAN HISTORY ONLY (M-12) -->
+  <section id="PP-14" class="proto-screen">
+    <main class="police-main">
+      <div class="cvms-alert cvms-alert--info" style="margin-bottom: var(--space-5);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div><span class="cvms-alert__title">Personal Officer Scope Enforced (M-12)</span>Showing scan history recorded strictly by <strong>SI Vikram Verma (POL-4108)</strong>. Other officers' scan records are accessible only to Administrators.</div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <h1 class="cvms-card__title" style="font-size: var(--text-h2);">My Scan History</h1>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select class="cvms-select" style="width:auto; min-height:36px;"><option>All Outcomes</option><option>Success Only</option><option>Failed Only</option></select>
+            <input class="cvms-input" style="width:200px; min-height:36px;" type="search" placeholder="Search Pass / Visitor...">
+          </div>
+        </div>
+        <div class="cvms-table-wrap">
+          <table class="cvms-table">
+            <thead><tr><th>Timestamp</th><th>Pass Number</th><th>Visitor</th><th>Direction</th><th>Outcome</th><th>Gate</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">2026-12-12 12:05:44</td><td class="mono">CVP-20261212-4A11B</td><td>Ananya Sharma</td><td><span class="cvms-badge cvms-badge--info">OUT</span></td><td><span class="cvms-badge cvms-badge--success">SUCCESS</span></td><td>Main Gate 1</td></tr>
+              <tr><td class="mono">2026-12-12 12:04:19</td><td class="mono">CVP-20261212-8F3K9</td><td>Rajesh Kulkarni</td><td><span class="cvms-badge cvms-badge--success">IN</span></td><td><span class="cvms-badge cvms-badge--success">SUCCESS</span></td><td>Main Gate 1</td></tr>
+              <tr><td class="mono">2026-12-12 11:42:18</td><td class="mono">CVP-20261210-1C88D</td><td>N/A</td><td><span class="cvms-badge cvms-badge--danger">REJECTED</span></td><td><span class="cvms-badge cvms-badge--danger">FAILED · EXPIRED</span></td><td>Main Gate 1</td></tr>
+              <tr><td class="mono">2026-12-12 11:18:02</td><td class="mono">UNRECOGNIZED_QR</td><td>N/A</td><td><span class="cvms-badge cvms-badge--danger">REJECTED</span></td><td><span class="cvms-badge cvms-badge--danger">FAILED · INVALID_QR</span></td><td>Main Gate 1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="js/prototype-ui.js"></script>
+</body>
+</html>

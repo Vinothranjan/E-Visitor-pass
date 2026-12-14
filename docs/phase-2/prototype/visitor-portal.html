@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVMS Visitor Portal Prototype (VP-01 to VP-17)</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portals.css">
+</head>
+<body>
+  <!-- Phase 2 Screen Switcher -->
+  <div class="proto-bar no-print">
+    <div>
+      <span class="proto-bar__label">Visitor Portal Prototype</span>
+      <span style="margin-left:8px; opacity:.85;">Click any screen to preview UX states</span>
+    </div>
+    <div class="proto-bar__controls">
+      <button type="button" class="proto-pill is-active" data-go-screen="VP-01">VP-01 Home</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-02">VP-02 Category</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-03">VP-03/07 Litigant &amp; CNR</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-08">VP-08 Others</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-09">VP-09/11 Doc &amp; OCR</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-12">VP-12 Submit</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-13">VP-13 Tracking (M-7)</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-14">VP-14/15 Pass (M-6)</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-16">VP-16 Employee Reg</button>
+      <button type="button" class="proto-pill" data-go-screen="VP-17">VP-17 Maintenance</button>
+      <a href="index.html" class="proto-pill">All Portals</a>
+    </div>
+  </div>
+
+  <header class="portal-header no-print">
+    <div class="portal-header__inner">
+      <a href="#" class="brand-lockup" data-go-screen="VP-01">
+        <div class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4l-2-6z"/><path d="M19 7l-2 6h4l-2-6z"/><path d="M8 21h8"/></svg>
+        </div>
+        <div>
+          <div class="brand-title">District &amp; Sessions Court Campus</div>
+          <div class="brand-subtitle">Official Visitor Pass Portal</div>
+        </div>
+      </a>
+      <nav class="portal-nav-links" aria-label="Visitor navigation">
+        <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="VP-13">Track Application (M-7)</button>
+        <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="VP-02">Apply for Pass</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VP-01: HOME PAGE (M-1) -->
+  <section id="VP-01" class="proto-screen is-active">
+    <main class="visitor-main visitor-main--wide">
+      <div class="cvms-alert cvms-alert--info" style="margin-bottom: var(--space-6);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <span class="cvms-alert__title">Campus Visiting Hours: Monday–Saturday, 09:30 AM – 05:30 PM</span>
+          This system manages court campus entry and exit passes only; it does not track movement inside individual courtrooms.
+        </div>
+      </div>
+
+      <div class="hero-grid" style="margin-bottom: var(--space-6);">
+        <div class="cvms-card" style="display:flex; flex-direction:column; justify-content:center;">
+          <span class="cvms-badge cvms-badge--brass" style="align-self:flex-start; margin-bottom: var(--space-3);">Official Court Campus Access</span>
+          <h1 style="margin:0 0 var(--space-3); font-size: var(--text-display); line-height:1.18;">Digital Court Campus Visitor Pass</h1>
+          <p style="margin:0 0 var(--space-6); color: var(--color-slate-600);">Register your court campus visit before arrival, upload a compulsory government-issued ID document, and present your single QR code at campus perimeter entry and exit gates.</p>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-3);">
+            <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-02">Apply for Visitor Pass</button>
+            <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-13">Track Approval Application (M-7)</button>
+          </div>
+        </div>
+
+        <aside class="cvms-card cvms-card--subtle">
+          <div class="cvms-card__header">
+            <h2 class="cvms-card__title">Before You Begin</h2>
+          </div>
+          <ul style="margin:0; padding-left: 18px; display:flex; flex-direction:column; gap:10px; font-size: var(--text-sm); color: var(--color-slate-700);">
+            <li><strong>Compulsory Document:</strong> Government-issued ID image (Masked Aadhaar recommended, or Bank Passbook / permitted ID).</li>
+            <li><strong>Litigant Hearing Visits:</strong> CNR number is verified against official court records; entry is allowed only on the official scheduled hearing date.</li>
+            <li><strong>On-Behalf Applications:</strong> Supported when a litigant is arrested or unable to apply personally.</li>
+            <li><strong>Court Observers:</strong> Observing ongoing court proceedings requires compulsory purpose, case details, and Admin approval.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: var(--space-6);">
+        <div class="cvms-card">
+          <h3 class="cvms-card__title">1. Litigants</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-slate-600);">Self or On-Behalf registration with CNR lookup for Case Hearing, Advocate Visit, or Other Legitimate Court Visits.</p>
+        </div>
+        <div class="cvms-card">
+          <h3 class="cvms-card__title">2. Others</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-slate-600);">Witness, Witness Companion, Visiting Police, Court Attendee, or Ongoing Court Proceedings Observer.</p>
+        </div>
+        <div class="cvms-card">
+          <h3 class="cvms-card__title">3. Selective Tracking (M-7)</h3>
+          <p style="font-size: var(--text-sm); color: var(--color-slate-600);">Application tracking via Reference Number applies to Admin-approval requests such as Court Observers.</p>
+        </div>
+      </div>
+
+      <div class="cvms-card cvms-card--subtle" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: var(--space-3);">
+        <span style="font-size: var(--text-sm); font-weight:600; color: var(--color-slate-700);">Institutional Staff &amp; Gate Portals</span>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-2);">
+          <a href="police-portal.html" class="cvms-btn cvms-btn--secondary cvms-btn--sm">Police Portal Login / Register</a>
+          <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="VP-16">Employee Registration (M-18)</button>
+          <a href="admin-portal.html" class="cvms-btn cvms-btn--secondary cvms-btn--sm">Admin Portal</a>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-02: CATEGORY SELECTION (M-2) -->
+  <section id="VP-02" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-stepper" aria-label="Registration Progress">
+        <div class="cvms-step is-active"><span class="cvms-step__num">1</span>Category</div>
+        <div class="cvms-step"><span class="cvms-step__num">2</span>Details &amp; Case</div>
+        <div class="cvms-step"><span class="cvms-step__num">3</span>Document &amp; OCR</div>
+        <div class="cvms-step"><span class="cvms-step__num">4</span>Submit / Pass</div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h1);">Select Visitor Category</h1>
+            <p class="cvms-card__subtitle">Choose the classification that accurately describes your court campus visit.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: var(--space-5);">
+          <label class="cvms-select-card is-selected" data-select-group="primaryCat">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Litigant</strong>
+              <input type="radio" name="primary_cat" value="LITIGANT" checked>
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--color-slate-600);">Case party visiting personally or represented by an on-behalf applicant (CNR required).</span>
+          </label>
+
+          <label class="cvms-select-card" data-select-group="primaryCat">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Others</strong>
+              <input type="radio" name="primary_cat" value="OTHERS">
+            </div>
+            <span style="font-size: var(--text-sm); color: var(--color-slate-600);">Witness, Witness Companion, Police Visitor, Court Attendee, or Proceedings Observer.</span>
+          </label>
+        </div>
+
+        <div id="othersSubPanel" style="display:none; padding: var(--space-5); background: var(--bg-surface-subtle); border: 1px solid var(--border-default); border-radius: var(--radius-md); margin-bottom: var(--space-5);">
+          <div class="cvms-field">
+            <label class="cvms-label" for="m2SubSelect">Select Others Subcategory <span class="cvms-required">*</span></label>
+            <select class="cvms-select" id="m2SubSelect">
+              <option value="WITNESS">Witness</option>
+              <option value="WITNESS_COMPANION">Witness Companion</option>
+              <option value="POLICE_VISITOR">Police (Visiting Officer)</option>
+              <option value="COURT_ATTENDEE">Court Attendee</option>
+              <option value="COURT_OBSERVER">People visiting to observe ongoing court proceedings (Admin Approval Mandatory)</option>
+            </select>
+            <span class="cvms-hint">Note: Observing ongoing court proceedings requires compulsory purpose, case details, and Admin approval before pass issuance.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap: var(--space-3); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle);">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-01">Back to Home</button>
+          <button type="button" id="catContinueBtn" class="cvms-btn cvms-btn--primary" data-go-screen="VP-03">Continue to Registration</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-03 / VP-04 / VP-05 / VP-06 / VP-07: LITIGANT REGISTRATION & CNR FLOW (M-3 / M-24) -->
+  <section id="VP-03" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-stepper">
+        <div class="cvms-step is-done"><span class="cvms-step__num">1</span>Category</div>
+        <div class="cvms-step is-active"><span class="cvms-step__num">2</span>Details &amp; Case</div>
+        <div class="cvms-step"><span class="cvms-step__num">3</span>Document &amp; OCR</div>
+        <div class="cvms-step"><span class="cvms-step__num">4</span>Submit / Pass</div>
+      </div>
+
+      <div class="cvms-card" style="margin-bottom: var(--space-5);">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Litigant Registration (M-3)</h1>
+            <p class="cvms-card__subtitle">Supports Self and On-Behalf applications with separate Applicant &amp; Actual Litigant records.</p>
+          </div>
+          <span class="cvms-badge cvms-badge--info">Category: Litigant</span>
+        </div>
+
+        <!-- VP-03 vs VP-04 Toggle -->
+        <div class="grid-2" style="margin-bottom: var(--space-5);">
+          <label class="cvms-select-card is-selected" data-select-group="litMode">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Applying Personally (Self) — VP-03</strong>
+              <input type="radio" name="litigant_mode" value="SELF" checked>
+            </div>
+            <span class="cvms-hint">You are the litigant visiting the court campus.</span>
+          </label>
+          <label class="cvms-select-card" data-select-group="litMode">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Applying on Behalf of Litigant — VP-04</strong>
+              <input type="radio" name="litigant_mode" value="ON_BEHALF">
+            </div>
+            <span class="cvms-hint">For arrested or incapacitated litigants unable to register personally.</span>
+          </label>
+        </div>
+
+        <!-- VP-04 Separated Applicant Block -->
+        <div id="applicantOnBehalfBlock" class="cvms-card cvms-card--subtle cvms-card--status-warn" style="display:none; margin-bottom: var(--space-5);">
+          <div class="cvms-card__header">
+            <h2 class="cvms-card__title">Applicant Details (Person Submitting on Behalf)</h2>
+            <span class="cvms-badge cvms-badge--warn">Separate Record</span>
+          </div>
+          <div class="grid-2">
+            <div class="cvms-field">
+              <label class="cvms-label">Applicant Full Name <span class="cvms-required">*</span></label>
+              <input class="cvms-input" type="text" value="Suresh Kulkarni">
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Applicant Mobile <span class="cvms-required">*</span></label>
+              <input class="cvms-input mono" type="tel" value="9876543210">
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Relationship to Litigant <span class="cvms-required">*</span></label>
+              <select class="cvms-select">
+                <option>Spouse / Family Member</option>
+                <option>Legal Guardian</option>
+                <option>Authorized Representative</option>
+              </select>
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Reason Litigant Cannot Apply <span class="cvms-required">*</span></label>
+              <select class="cvms-select">
+                <option>Litigant Arrested / In Judicial Custody</option>
+                <option>Medical Incapacity / Hospitalized</option>
+                <option>Elderly / Unable to Register Personally</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actual Litigant Block -->
+        <div class="cvms-card cvms-card--subtle" style="margin-bottom: var(--space-5);">
+          <div class="cvms-card__header">
+            <h2 class="cvms-card__title">Actual Litigant Information</h2>
+            <span class="cvms-badge cvms-badge--neutral">Distinct Litigant Profile</span>
+          </div>
+          <div class="grid-2">
+            <div class="cvms-field">
+              <label class="cvms-label">Litigant Full Name <span class="cvms-required">*</span></label>
+              <input class="cvms-input" type="text" value="Rajesh Kulkarni">
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Mobile Number <span class="cvms-required">*</span></label>
+              <input class="cvms-input mono" type="tel" value="9820011223">
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Party Role <span class="cvms-required">*</span></label>
+              <select class="cvms-select"><option>Petitioner / Complainant</option><option>Respondent / Accused</option></select>
+            </div>
+            <div class="cvms-field">
+              <label class="cvms-label">Government ID (Masked Number) <span class="cvms-required">*</span></label>
+              <input class="cvms-input mono" type="text" value="XXXX-XXXX-4821">
+            </div>
+          </div>
+        </div>
+
+        <!-- VP-05 / VP-06: CNR Lookup & Case Review -->
+        <div class="cvms-card cvms-card--subtle" style="margin-bottom: var(--space-5);">
+          <div class="cvms-card__header">
+            <div>
+              <h2 class="cvms-card__title">Case Lookup &amp; Verification (VP-05 / VP-06)</h2>
+              <p class="cvms-card__subtitle">Preview official verified lookup vs. integration-unavailable manual fallback.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setCnrState('verified')">Demo: Verified</button>
+              <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setCnrState('fallback')">Demo: API Down</button>
+              <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setCnrState('notfound')">Demo: Not Found</button>
+            </div>
+          </div>
+
+          <div style="display:flex; gap: var(--space-3); align-items:flex-end; flex-wrap:wrap; margin-bottom: var(--space-4);">
+            <div class="cvms-field" style="flex:1; min-width:240px;">
+              <label class="cvms-label">CNR Number (16 Characters) <span class="cvms-required">*</span></label>
+              <input class="cvms-input mono" type="text" value="MHAU010012342026" maxlength="16">
+            </div>
+            <button type="button" class="cvms-btn cvms-btn--primary" onclick="cvmsProto.setCnrState('verified')">Verify via Court Data (M-24)</button>
+          </div>
+
+          <div id="cnrVerifiedCard" class="cvms-alert cvms-alert--success" style="display:block;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong>Officially Verified Court Case Record</strong>
+              <span class="cvms-badge cvms-badge--success">M-24 Verified</span>
+            </div>
+            <div class="grid-2" style="font-size: var(--text-sm);">
+              <div><strong>Case Title:</strong> Kulkarni vs. State &amp; Ors.</div>
+              <div><strong>Court:</strong> Civil &amp; Sessions Court, Hall 4</div>
+              <div><strong>Case Status:</strong> Pending — Arguments</div>
+              <div><strong>Official Scheduled Hearing Date:</strong> <span class="mono">2026-12-12</span></div>
+            </div>
+          </div>
+
+          <div id="cnrFallbackCard" class="cvms-card cvms-card--status-warn" style="display:none; background:#fffbeb;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="color:var(--status-warn-fg);">Court Integration Unavailable — Permitted Manual Fallback</strong>
+              <span class="cvms-badge cvms-badge--warn">Not Officially Verified</span>
+            </div>
+            <div class="grid-2">
+              <div class="cvms-field"><label class="cvms-label">Manual Case No. *</label><input class="cvms-input" type="text" placeholder="RCS/142/2026"></div>
+              <div class="cvms-field"><label class="cvms-label">Court Name *</label><input class="cvms-input" type="text" placeholder="District Court Complex"></div>
+            </div>
+          </div>
+
+          <div id="cnrNotFoundAlert" class="cvms-alert cvms-alert--danger" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            <div><span class="cvms-alert__title">CNR Not Found in Official Records</span>Verify the 16-character CNR. Manual fallback is only permitted when the court integration service is unavailable.</div>
+          </div>
+        </div>
+
+        <!-- VP-07: Visit Purpose Selection -->
+        <div class="cvms-card cvms-card--subtle" style="margin-bottom: var(--space-5);">
+          <div class="cvms-card__header">
+            <h2 class="cvms-card__title">Purpose of Visit (VP-07)</h2>
+          </div>
+          <div class="grid-3" style="margin-bottom: var(--space-4);">
+            <label class="cvms-select-card is-selected" data-select-group="visitPurp">
+              <div style="display:flex; justify-content:space-between;"><strong>1. Case Hearing</strong><input type="radio" name="visit_purpose" value="CASE_HEARING" checked></div>
+              <span class="cvms-hint">Locked strictly to official scheduled hearing date.</span>
+            </label>
+            <label class="cvms-select-card" data-select-group="visitPurp">
+              <div style="display:flex; justify-content:space-between;"><strong>2. Advocate Visit</strong><input type="radio" name="visit_purpose" value="ADVOCATE_VISIT"></div>
+              <span class="cvms-hint">Consultation with legal counsel on campus.</span>
+            </label>
+            <label class="cvms-select-card" data-select-group="visitPurp">
+              <div style="display:flex; justify-content:space-between;"><strong>3. Other Legitimate</strong><input type="radio" name="visit_purpose" value="OTHER_LEGITIMATE"></div>
+              <span class="cvms-hint">Certified copy, bail/surety, or court filing.</span>
+            </label>
+          </div>
+
+          <div id="purposeHearingBlock">
+            <div class="grid-2">
+              <div class="cvms-field">
+                <label class="cvms-label">Authorized Visit Date (Locked to Official Hearing)</label>
+                <input class="cvms-input cvms-input--locked mono" type="text" value="2026-12-12 (Official Scheduled Hearing)" readonly>
+                <span class="cvms-hint">Unauthorized hearing dates cannot be selected.</span>
+              </div>
+            </div>
+          </div>
+          <div id="purposeAdvocateBlock" style="display:none;">
+            <div class="grid-2">
+              <div class="cvms-field"><label class="cvms-label">Advocate Full Name *</label><input class="cvms-input" type="text" placeholder="Adv. Meera Deshmukh"></div>
+              <div class="cvms-field"><label class="cvms-label">Requested Visit Date *</label><input class="cvms-input mono" type="date" value="2026-12-12"></div>
+            </div>
+          </div>
+          <div id="purposeOtherBlock" style="display:none;">
+            <div class="cvms-field"><label class="cvms-label">Specific Legitimate Court Purpose *</label><textarea class="cvms-textarea" placeholder="Describe certified copy collection / surety / mediation details..."></textarea></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap: var(--space-3);">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-02">Back</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-09">Continue to Document &amp; OCR (M-5)</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-08: OTHERS REGISTRATION (M-4) -->
+  <section id="VP-08" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-stepper">
+        <div class="cvms-step is-done"><span class="cvms-step__num">1</span>Category</div>
+        <div class="cvms-step is-active"><span class="cvms-step__num">2</span>Others Details</div>
+        <div class="cvms-step"><span class="cvms-step__num">3</span>Document &amp; OCR</div>
+        <div class="cvms-step"><span class="cvms-step__num">4</span>Submit / Track</div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Others Visitor Registration (M-4)</h1>
+            <p class="cvms-card__subtitle">Supports manual registration, Masked Aadhaar OCR assist, and mandatory Admin approval for Court Observers.</p>
+          </div>
+          <select id="othersSubSelect" class="cvms-select" style="width:auto; min-width:240px;">
+            <option value="COURT_OBSERVER" selected>Ongoing Court Proceedings Observer</option>
+            <option value="WITNESS">Witness</option>
+            <option value="WITNESS_COMPANION">Witness Companion</option>
+            <option value="POLICE_VISITOR">Police (Campus Visitor)</option>
+            <option value="COURT_ATTENDEE">Court Attendee</option>
+          </select>
+        </div>
+
+        <div id="observerApprovalNotice" class="cvms-alert cvms-alert--warn" style="margin-bottom: var(--space-5);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div><span class="cvms-alert__title">Admin Verification &amp; Approval Compulsory</span>People visiting to observe ongoing court proceedings must provide visit purpose and case details. A Reference Number will be issued for tracking (M-7) prior to pass generation.</div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: var(--space-5);">
+          <div class="cvms-field"><label class="cvms-label">Full Name <span class="cvms-required">*</span></label><input class="cvms-input" type="text" value="Ananya Sharma"></div>
+          <div class="cvms-field"><label class="cvms-label">Mobile Number <span class="cvms-required">*</span></label><input class="cvms-input mono" type="tel" value="9811223344"></div>
+          <div class="cvms-field"><label class="cvms-label">Requested Visit Date <span class="cvms-required">*</span></label><input class="cvms-input mono" type="date" value="2026-12-12"></div>
+          <div class="cvms-field"><label class="cvms-label">Masked Aadhaar / Gov ID No. <span class="cvms-required">*</span></label><input class="cvms-input mono" type="text" value="XXXX-XXXX-7791"></div>
+        </div>
+
+        <div id="observerCaseFields" class="cvms-card cvms-card--subtle" style="margin-bottom: var(--space-5);">
+          <h2 class="cvms-card__title" style="margin-bottom: var(--space-3);">Compulsory Purpose &amp; Case Details (Court Observer)</h2>
+          <div class="grid-2" style="margin-bottom: var(--space-3);">
+            <div class="cvms-field"><label class="cvms-label">Case Number / CNR <span class="cvms-required">*</span></label><input class="cvms-input mono" type="text" value="SC/2026/0891"></div>
+            <div class="cvms-field"><label class="cvms-label">Courtroom / Presiding Court <span class="cvms-required">*</span></label><input class="cvms-input" type="text" value="Sessions Court Room No. 2"></div>
+          </div>
+          <div class="cvms-field"><label class="cvms-label">Detailed Purpose of Observation <span class="cvms-required">*</span></label><textarea class="cvms-textarea">Academic law student observation of public criminal trial arguments.</textarea></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap: var(--space-3);">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-02">Back</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-09">Upload Masked Aadhaar &amp; OCR (M-5)</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-09 / VP-10 / VP-11: DOCUMENT UPLOAD, OCR PROCESSING & OCR REVIEW (M-5 / M-25) -->
+  <section id="VP-09" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-stepper">
+        <div class="cvms-step is-done"><span class="cvms-step__num">1</span>Category</div>
+        <div class="cvms-step is-done"><span class="cvms-step__num">2</span>Details</div>
+        <div class="cvms-step is-active"><span class="cvms-step__num">3</span>Document &amp; OCR</div>
+        <div class="cvms-step"><span class="cvms-step__num">4</span>Submit / Pass</div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Supporting Document Upload &amp; OCR Review (VP-09 / VP-10 / VP-11)</h1>
+            <p class="cvms-card__subtitle">Compulsory government-issued document required. Preview OCR states below.</p>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setOcrState('loading')">State: Processing (VP-10)</button>
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setOcrState('review')">State: Review (VP-11)</button>
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="cvmsProto.setOcrState('unmasked')">State: Unmasked Alert</button>
+          </div>
+        </div>
+
+        <div class="cvms-dropzone" style="margin-bottom: var(--space-5);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <div><strong>Uploaded: masked_aadhaar_scan.jpg (1.2 MB · Validated)</strong></div>
+          <span class="cvms-hint">Accepted: Masked Aadhaar (mask first 8 digits e.g. XXXX XXXX 7791), Bank Passbook, or permitted Gov ID (JPG/PNG/PDF).</span>
+        </div>
+
+        <div id="ocrUnmaskedAlert" class="cvms-alert cvms-alert--danger" style="display:none; margin-bottom: var(--space-4);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div><span class="cvms-alert__title">Unmasked 12-Digit Aadhaar Detected</span>Full Aadhaar numbers are not retained. Please upload a Masked Aadhaar image showing only the last 4 digits.</div>
+        </div>
+
+        <div id="ocrLoadingPanel" style="display:none; padding: var(--space-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: var(--space-5);">
+          <p style="margin:0 0 12px; font-weight:600;">Running OCR Extraction (M-25)...</p>
+          <div class="cvms-skeleton" style="width:70%; margin-bottom:10px;"></div>
+          <div class="cvms-skeleton" style="width:55%; margin-bottom:10px;"></div>
+          <div class="cvms-skeleton" style="width:85%;"></div>
+        </div>
+
+        <div id="ocrReviewPanel" class="split-ocr" style="margin-bottom: var(--space-5);">
+          <div class="cvms-card cvms-card--subtle" style="text-align:center;">
+            <span class="cvms-badge cvms-badge--neutral" style="margin-bottom: var(--space-3);">Non-Webroot Vault Preview</span>
+            <div style="border:1px solid var(--border-default); background:#fff; padding: var(--space-6); border-radius: var(--radius-md);">
+              <div style="font-size:var(--text-xs); color:var(--color-slate-500);">GOVERNMENT OF INDIA · MASKED ID PREVIEW</div>
+              <div style="font-weight:700; margin:10px 0;">Ananya Sharma</div>
+              <div class="mono" style="font-size:1.1rem; letter-spacing:1px;">XXXX XXXX 7791</div>
+              <div style="font-size:var(--text-xs); color:var(--color-slate-600); margin-top:6px;">DOB: 1998 · Female</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="cvms-alert cvms-alert--warn" style="margin-bottom: var(--space-4);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <div><span class="cvms-alert__title">OCR Extracted Values — Review &amp; Correct</span>OCR is an entry assistant only and is NOT proof of document authenticity.</div>
+            </div>
+            <div class="grid-2" style="margin-bottom: var(--space-3);">
+              <div class="cvms-field"><label class="cvms-label">Extracted Name</label><input class="cvms-input" type="text" value="Ananya Sharma"></div>
+              <div class="cvms-field"><label class="cvms-label">Masked ID Number</label><input class="cvms-input mono" type="text" value="XXXX-XXXX-7791"></div>
+              <div class="cvms-field"><label class="cvms-label">Year / Date of Birth</label><input class="cvms-input mono" type="text" value="1998-04-19"></div>
+              <div class="cvms-field"><label class="cvms-label">Gender</label><select class="cvms-select"><option>Female</option><option>Male</option></select></div>
+            </div>
+            <label class="cvms-check">
+              <input type="checkbox" checked>
+              <span style="font-size:var(--text-sm);">I have reviewed the extracted values and confirm they match my original government ID.</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between;">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-03">Back</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-12">Review &amp; Submit</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-12: REVIEW & SUBMIT -->
+  <section id="VP-12" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-stepper">
+        <div class="cvms-step is-done"><span class="cvms-step__num">1</span>Category</div>
+        <div class="cvms-step is-done"><span class="cvms-step__num">2</span>Details</div>
+        <div class="cvms-step is-done"><span class="cvms-step__num">3</span>Document &amp; OCR</div>
+        <div class="cvms-step is-active"><span class="cvms-step__num">4</span>Submit</div>
+      </div>
+
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Final Review &amp; Submission (VP-12)</h1>
+        </div>
+        <div class="cvms-card cvms-card--subtle" style="margin-bottom: var(--space-4);">
+          <div class="grid-2" style="font-size: var(--text-sm);">
+            <div><strong>Visitor Name:</strong> Rajesh Kulkarni (Litigant — Self)</div>
+            <div><strong>CNR:</strong> <span class="mono">MHAU010012342026</span> <span class="cvms-badge cvms-badge--success">Verified</span></div>
+            <div><strong>Visit Purpose:</strong> Case Hearing (<span class="mono">2026-12-12</span>)</div>
+            <div><strong>Supporting Doc:</strong> Masked Aadhaar (<span class="mono">XXXX-XXXX-4821</span>)</div>
+          </div>
+        </div>
+        <label class="cvms-check" style="margin-bottom: var(--space-5);">
+          <input type="checkbox" checked>
+          <span style="font-size: var(--text-sm);">I confirm the submitted information is accurate and understand that passes cover campus entry and exit only.</span>
+        </label>
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap: var(--space-3);">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-09">Back</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="cvms-btn cvms-btn--brass" data-go-screen="VP-13">Submit Approval-Gated (Observer -> M-7)</button>
+            <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-14">Submit Standard (Provisional M-6 Pass)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-13: APPLICATION TRACKING (M-7) -->
+  <section id="VP-13" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-alert cvms-alert--info" style="margin-bottom: var(--space-5);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <div><span class="cvms-alert__title">Selective Application Tracking (M-7)</span>Applies only to applications requiring Administrative Verification &amp; Approval (such as Court Proceedings Observers).</div>
+      </div>
+
+      <div class="cvms-card" style="margin-bottom: var(--space-5);">
+        <div class="cvms-card__header">
+          <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Track Application Status</h1>
+        </div>
+        <div class="grid-2" style="align-items:flex-end;">
+          <div class="cvms-field"><label class="cvms-label">Reference Number *</label><input class="cvms-input mono" type="text" value="CVMS-REF-2026-9A41C"></div>
+          <div class="cvms-field"><label class="cvms-label">Registered Mobile *</label><input class="cvms-input mono" type="tel" value="9811223344"></div>
+        </div>
+      </div>
+
+      <div class="cvms-card cvms-card--status-success">
+        <div class="cvms-card__header">
+          <div>
+            <h2 class="cvms-card__title">Application Status: Pass Generated</h2>
+            <p class="cvms-card__subtitle">Applicant: Ananya Sharma · Category: Court Proceedings Observer · Ref: <span class="mono">CVMS-REF-2026-9A41C</span></p>
+          </div>
+          <span class="cvms-badge cvms-badge--success">Pass Generated</span>
+        </div>
+
+        <div class="cvms-stepper" style="margin-bottom: var(--space-5);">
+          <div class="cvms-step is-done"><span class="cvms-step__num">1</span>Submitted</div>
+          <div class="cvms-step is-done"><span class="cvms-step__num">2</span>Under Verification</div>
+          <div class="cvms-step is-done"><span class="cvms-step__num">3</span>Approved</div>
+          <div class="cvms-step is-done"><span class="cvms-step__num">4</span>Pass Generated</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <span style="font-size: var(--text-sm); color: var(--color-slate-600);">Status lifecycle: Submitted · Under Verification · Approved · Rejected · Pass Generated</span>
+          <button type="button" class="cvms-btn cvms-btn--success" data-go-screen="VP-14">View &amp; Download Visitor Pass (M-6)</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-14 / VP-15: VISITOR PASS DISPLAY & DOWNLOAD (M-6 FLEXIBLE / M-26) -->
+  <section id="VP-14" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-alert cvms-alert--info no-print" style="margin-bottom: var(--space-5);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <div><span class="cvms-alert__title">M-6 Configurable Pass Display (Pending Mentor Finalization)</span>Validity window, issuance mode label, and export format adapt dynamically to M-22 System Settings without hardcoded assumptions.</div>
+      </div>
+
+      <article class="pass-sheet">
+        <div class="pass-sheet__banner">
+          <div>
+            <div style="font-size: var(--text-xs); letter-spacing:0.08em; text-transform:uppercase; color:#f9d999;">District &amp; Sessions Court Campus</div>
+            <h1 style="margin:2px 0 0; font-size: var(--text-h2);">CAMPUS VISITOR ENTRY PASS</h1>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono" style="font-weight:700;">CVP-20261212-8F3K9</div>
+            <span class="cvms-badge cvms-badge--success" style="margin-top:4px;">ACTIVE · PROVISIONAL AUTO-PASS</span>
+          </div>
+        </div>
+
+        <div class="pass-sheet__body">
+          <div class="pass-meta-grid">
+            <div><div class="meta-label">Pass Holder</div><div class="meta-val">Rajesh Kulkarni</div></div>
+            <div><div class="meta-label">Category / Purpose</div><div class="meta-val">Litigant · Case Hearing</div></div>
+            <div><div class="meta-label">Masked Gov ID</div><div class="meta-val mono">XXXX-XXXX-4821</div></div>
+            <div><div class="meta-label">Official CNR</div><div class="meta-val mono">MHAU010012342026</div></div>
+            <div><div class="meta-label">Valid Date</div><div class="meta-val mono">2026-12-12</div></div>
+            <div><div class="meta-label">Configurable Window</div><div class="meta-val mono">09:30 – 17:30</div></div>
+          </div>
+
+          <div class="pass-qr-box">
+            <!-- Crisp Vector QR Placeholder -->
+            <svg width="164" height="164" viewBox="0 0 100 100" aria-label="Visitor QR Pass Graphic">
+              <rect width="100" height="100" fill="#ffffff"/>
+              <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0b172a" stroke-width="5"/><rect x="14" y="14" width="10" height="10" fill="#0b172a"/>
+              <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0b172a" stroke-width="5"/><rect x="76" y="14" width="10" height="10" fill="#0b172a"/>
+              <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0b172a" stroke-width="5"/><rect x="14" y="76" width="10" height="10" fill="#0b172a"/>
+              <path d="M40 10h8v8h-8zm12 4h8v12h-8zm-12 16h12v8H40zm16 12h16v8H56zM10 42h14v8H10zm22 4h14v12H32zm18 14h10v16H50zm18 6h22v8H68zm-28 18h14v10H40zm22 4h12v10H62zm16-14h14v14H78z" fill="#0b172a"/>
+            </svg>
+            <div style="font-size: var(--text-xs); font-weight:700; color: var(--color-navy-900); margin-top:6px;">SINGLE QR FOR CAMPUS IN &amp; OUT</div>
+          </div>
+        </div>
+
+        <div style="padding: var(--space-3) var(--space-6); background: var(--bg-surface-subtle); border-top: 1px solid var(--border-subtle); font-size: var(--text-xs); color: var(--color-slate-600);">
+          Instructions: Carry your original government ID document presented during registration. Police verify identity at entry and exit gates.
+        </div>
+      </article>
+
+      <!-- VP-15 Download Actions -->
+      <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-3); margin-top: var(--space-5);">
+        <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-01">Back to Home</button>
+        <div style="display:flex; flex-wrap:wrap; gap: var(--space-2);">
+          <button type="button" class="cvms-btn cvms-btn--secondary" onclick="window.print()">Print Pass Sheet (VP-15)</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" onclick="alert('Prototype: Triggers configurable PDF / QR image download per PM-005')">Download Pass PDF / QR</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-16: EMPLOYEE REGISTRATION INTAKE (M-18) -->
+  <section id="VP-16" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Court Employee Registration (M-18)</h1>
+            <p class="cvms-card__subtitle">Requires submission of original organizational authorization document and manual Admin verification.</p>
+          </div>
+          <span class="cvms-badge cvms-badge--warn">Admin Manual Verification</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: var(--space-4);">
+          <div class="cvms-field"><label class="cvms-label">Employee Full Name *</label><input class="cvms-input" type="text" placeholder="Prakash Joshi"></div>
+          <div class="cvms-field"><label class="cvms-label">Employee Code *</label><input class="cvms-input mono" type="text" placeholder="CRT-EMP-402"></div>
+          <div class="cvms-field"><label class="cvms-label">Designation *</label><input class="cvms-input" type="text" placeholder="Judicial Clerk"></div>
+          <div class="cvms-field"><label class="cvms-label">Department / Court Section *</label><input class="cvms-input" type="text" placeholder="Filing Registry"></div>
+          <div class="cvms-field"><label class="cvms-label">Official Email *</label><input class="cvms-input" type="email" placeholder="p.joshi@court.gov.in"></div>
+          <div class="cvms-field"><label class="cvms-label">Authorization Doc Reference No. *</label><input class="cvms-input mono" type="text" placeholder="AUTH/REG/2026/88"></div>
+        </div>
+        <div class="cvms-dropzone" style="margin-bottom: var(--space-5);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div><strong>Upload Original Organizational Authorization Document *</strong></div>
+          <span class="cvms-hint">Account remains inactive until an Administrator manually inspects and approves this authorization document.</span>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <button type="button" class="cvms-btn cvms-btn--secondary" data-go-screen="VP-01">Back to Home</button>
+          <button type="button" class="cvms-btn cvms-btn--primary" onclick="alert('Prototype: Submitted to Admin Employee Verification Queue (M-18)')">Submit for Admin Verification</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- VP-17: MAINTENANCE / ERROR SCREEN (M-1 / M-28) -->
+  <section id="VP-17" class="proto-screen">
+    <main class="visitor-main">
+      <div class="cvms-card cvms-card--status-warn" style="text-align:center; padding: var(--space-10) var(--space-6);">
+        <h1 style="margin:0 0 var(--space-2);">System Maintenance in Progress</h1>
+        <p style="color: var(--color-slate-600); max-width: 480px; margin: 0 auto var(--space-5);">The Court Visitor Management System is temporarily unavailable for scheduled maintenance. Please try again shortly or contact the Campus Gate Helpdesk.</p>
+        <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="VP-01">Retry Connection</button>
+      </div>
+    </main>
+  </section>
+
+  <script src="js/prototype-ui.js"></script>
+</body>
+</html>

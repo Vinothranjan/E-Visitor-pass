@@ -1,0 +1,425 @@
+/* ==========================================================================
+   CVMS Three-Portal Shell Layouts, Responsive Rules & Print Media
+   ========================================================================== */
+
+/* Prototype Screen Switcher Bar (Phase 2 Review Aid) */
+.proto-bar {
+  background: var(--color-navy-950);
+  color: #e2e8f0;
+  padding: 10px var(--space-4);
+  font-size: var(--text-xs);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 2px solid var(--color-brass-500);
+}
+.proto-bar__label {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f9d999;
+}
+.proto-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.proto-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+.proto-pill:hover { background: #334155; }
+.proto-pill.is-active {
+  background: var(--color-brass-500);
+  border-color: var(--color-brass-500);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Institutional Top Header */
+.portal-header {
+  background: var(--bg-surface);
+  border-top: 3px solid var(--color-brass-500);
+  border-bottom: 1px solid var(--border-default);
+}
+.portal-header__inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none;
+  color: var(--color-navy-950);
+}
+.brand-crest {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-navy-900);
+  color: #f9d999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-crest svg { width: 22px; height: 22px; }
+.brand-title { font-size: 1rem; font-weight: 700; line-height: 1.2; }
+.brand-subtitle { font-size: var(--text-xs); color: var(--color-slate-600); }
+
+.portal-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Visitor Portal Containers */
+.visitor-main {
+  max-width: 880px;
+  margin: var(--space-6) auto var(--space-12);
+  padding: 0 var(--space-4);
+}
+.visitor-main--wide {
+  max-width: 1140px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.split-ocr {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-6);
+}
+
+/* Official Visitor Pass Card */
+.pass-sheet {
+  border: 2px solid var(--color-navy-900);
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.pass-sheet__banner {
+  background: var(--color-navy-900);
+  color: #ffffff;
+  padding: var(--space-4) var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 3px solid var(--color-brass-500);
+}
+.pass-sheet__body {
+  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+.pass-qr-box {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: center;
+  background: #ffffff;
+}
+.pass-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.meta-label {
+  font-size: var(--text-xs);
+  color: var(--color-slate-500);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.meta-val {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--color-navy-950);
+  margin-top: 2px;
+}
+
+/* Police Terminal Layout */
+.police-main {
+  max-width: 1080px;
+  margin: var(--space-6) auto var(--space-12);
+  padding: 0 var(--space-4);
+}
+.police-nav-strip {
+  background: var(--color-navy-900);
+  color: #ffffff;
+  border-bottom: 3px solid var(--color-brass-500);
+}
+.police-nav-strip__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.police-tabs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.police-tab {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+.police-tab.is-active {
+  background: #ffffff;
+  color: var(--color-navy-900);
+}
+
+.scanner-viewfinder {
+  position: relative;
+  min-height: 290px;
+  border-radius: var(--radius-lg);
+  background: #0f172a;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  text-align: center;
+  overflow: hidden;
+  border: 2px solid var(--color-navy-700);
+}
+.scanner-reticle {
+  width: 180px;
+  height: 180px;
+  border: 2px dashed rgba(249, 217, 153, 0.75);
+  border-radius: var(--radius-md);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.scanner-line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  animation: scanSweep 2.2s ease-in-out infinite;
+}
+@keyframes scanSweep {
+  0%, 100% { top: 14px; }
+  50% { top: 162px; }
+}
+
+.gate-banner {
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  border: 1.5px solid transparent;
+}
+.gate-banner--in { background: var(--status-success-bg); border-color: var(--status-success-solid); color: var(--status-success-fg); }
+.gate-banner--out { background: var(--status-info-bg); border-color: var(--status-info-solid); color: var(--status-info-fg); }
+.gate-banner--invalid { background: var(--status-danger-bg); border-color: var(--status-danger-solid); color: var(--status-danger-fg); }
+
+/* Admin Shell Layout */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: calc(100vh - 44px);
+}
+.admin-sidebar {
+  background: var(--color-navy-950);
+  color: #cbd5e1;
+  padding: var(--space-5) var(--space-3);
+  border-right: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+.admin-brand {
+  padding: 0 var(--space-3) var(--space-4);
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: #ffffff;
+}
+.admin-nav-group__title {
+  padding: 0 var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+}
+.admin-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.admin-nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #ffffff; }
+.admin-nav-item.is-active {
+  background: var(--color-navy-800);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-brass-500);
+}
+.admin-nav-item__left { display: flex; align-items: center; gap: 10px; }
+.admin-nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+.admin-count {
+  padding: 1px 7px;
+  border-radius: var(--radius-full);
+  background: var(--color-brass-500);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-workspace {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.admin-topbar {
+  height: 64px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.admin-content {
+  padding: var(--space-6);
+  max-width: 1360px;
+  width: 100%;
+}
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.kpi-card__value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-navy-950);
+  margin: var(--space-2) 0 4px;
+}
+
+/* Screen Visibility Control */
+.proto-screen { display: none; }
+.proto-screen.is-active { display: block; }
+
+.mobile-menu-btn { display: none; }
+
+/* Responsive Breakpoints */
+@media (max-width: 1023px) {
+  .admin-shell { grid-template-columns: 1fr; }
+  .admin-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 260px;
+    z-index: 950;
+    transform: translateX(-100%);
+    transition: transform var(--dur-panel) var(--ease-panel);
+  }
+  .admin-sidebar.is-open { transform: translateX(0); }
+  .mobile-menu-btn { display: inline-flex; }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .hero-grid,
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .split-ocr,
+  .pass-sheet__body,
+  .pass-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .cvms-stepper { grid-template-columns: repeat(2, 1fr); }
+  .gate-banner { flex-direction: column; align-items: flex-start; }
+  .admin-content { padding: var(--space-4); }
+}
+
+/* Print Styles for Visitor Pass & Reports */
+@media print {
+  .proto-bar, .portal-header, .police-nav-strip, .admin-sidebar, .admin-topbar, .no-print {
+    display: none !important;
+  }
+  body { background: #ffffff; }
+  .visitor-main, .admin-content { margin: 0; padding: 0; max-width: 100%; }
+  .pass-sheet { box-shadow: none; border-width: 2px; }
+}

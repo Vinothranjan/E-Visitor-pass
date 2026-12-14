@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVMS Admin Portal Prototype (AP-01 to AP-15)</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/portals.css">
+</head>
+<body>
+  <div class="proto-bar">
+    <div>
+      <span class="proto-bar__label">Admin Console Prototype</span>
+      <span style="margin-left:8px; opacity:.85;">M-13 to M-22 + Core Diagnostics</span>
+    </div>
+    <div class="proto-bar__controls">
+      <button type="button" class="proto-pill" data-go-screen="AP-01">AP-01 Login</button>
+      <button type="button" class="proto-pill is-active" data-go-screen="AP-02">AP-02 Dashboard</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-04">AP-04 Visitor Detail</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-05">AP-05 Live Occupancy</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-09">AP-09 Emp Verify</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-11">AP-11 Police Approve</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-13">AP-13 Audit Logs</button>
+      <button type="button" class="proto-pill" data-go-screen="AP-14">AP-14 Settings</button>
+      <a href="index.html" class="proto-pill">All Portals</a>
+    </div>
+  </div>
+
+  <!-- AP-01: ADMIN LOGIN (Standalone Shell) -->
+  <section id="AP-01" class="proto-screen">
+    <main style="max-width:440px; margin: 64px auto; padding: 0 16px;">
+      <div class="cvms-card">
+        <div class="cvms-card__header">
+          <div>
+            <h1 class="cvms-card__title" style="font-size: var(--text-h2);">Court Admin Portal Sign In</h1>
+            <p class="cvms-card__subtitle">Restricted Administrative Console (M-23 RBAC Enforced)</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap: var(--space-4);">
+          <div class="cvms-field"><label class="cvms-label">Administrator Email / ID *</label><input class="cvms-input" type="email" value="admin@court.gov.in"></div>
+          <div class="cvms-field"><label class="cvms-label">Password *</label><input class="cvms-input" type="password" value="••••••••••••"></div>
+          <button type="button" class="cvms-btn cvms-btn--primary" data-go-screen="AP-02">Sign In to Admin Console</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- MAIN ADMIN SHELL (AP-02 to AP-15) -->
+  <div id="adminShell" class="admin-shell">
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="admin-brand">
+        <div class="brand-crest" style="width:36px; height:36px;" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4l-2-6z"/><path d="M19 7l-2 6h4l-2-6z"/><path d="M8 21h8"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:0.9rem;">CVMS Admin</div>
+          <div style="font-size:11px; color:#94a3b8;">Court Campus Console</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="admin-nav-group__title">Monitoring</div>
+        <button type="button" class="admin-nav-item is-active" data-go-screen="AP-02"><span class="admin-nav-item__left">Dashboard (M-13)</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-05"><span class="admin-nav-item__left">Live Occupancy (M-15)</span><span class="admin-count">34</span></button>
+      </div>
+
+      <div>
+        <div class="admin-nav-group__title">Operations &amp; Records</div>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-03"><span class="admin-nav-item__left">Visitor Mgmt (M-14)</span><span class="admin-count">7</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-06"><span class="admin-nav-item__left">In/Out &amp; Police Scans (M-16)</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-07"><span class="admin-nav-item__left">Documents (M-17)</span></button>
+      </div>
+
+      <div>
+        <div class="admin-nav-group__title">Staff Accounts</div>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-08"><span class="admin-nav-item__left">Employees (M-18)</span><span class="admin-count">3</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-10"><span class="admin-nav-item__left">Police Officers (M-19)</span><span class="admin-count">2</span></button>
+      </div>
+
+      <div>
+        <div class="admin-nav-group__title">Governance</div>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-12"><span class="admin-nav-item__left">Reports &amp; Analytics (M-20)</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-13"><span class="admin-nav-item__left">Audit Logs (M-21)</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-14"><span class="admin-nav-item__left">System Settings (M-22)</span></button>
+        <button type="button" class="admin-nav-item" data-go-screen="AP-15"><span class="admin-nav-item__left">Service Health (M-24..28)</span></button>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm mobile-menu-btn" onclick="cvmsProto.toggleSidebar()">Menu</button>
+          <span style="font-weight:700; color:var(--color-navy-950);">District &amp; Sessions Court Campus — Administration</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="cvms-badge cvms-badge--success">Live · Refreshes 15s</span>
+          <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-01">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- AP-02: ADMIN DASHBOARD (M-13) -->
+        <section id="AP-02" class="proto-screen is-active">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom: var(--space-5);">
+            <h1 style="margin:0; font-size: var(--text-h1);">Admin Dashboard (M-13)</h1>
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-15">System &amp; CNR Health</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom: var(--space-6);">
+            <div class="kpi-card"><div class="meta-label">Currently Inside Campus</div><div class="kpi-card__value">34</div><span class="cvms-badge cvms-badge--info">IN Without Matching OUT</span></div>
+            <div class="kpi-card"><div class="meta-label">Total Visitors Today</div><div class="kpi-card__value">218</div><span class="cvms-badge cvms-badge--neutral">141 IN · 107 OUT</span></div>
+            <div class="kpi-card"><div class="meta-label">Pending Approvals</div><div class="kpi-card__value" style="color:var(--status-warn-fg);">12</div><span class="cvms-badge cvms-badge--warn">7 Obs · 3 Emp · 2 Pol</span></div>
+            <div class="kpi-card"><div class="meta-label">Prior-Day Overstays</div><div class="kpi-card__value" style="color:var(--status-danger-fg);">2</div><span class="cvms-badge cvms-badge--danger">Never Auto-Closed</span></div>
+          </div>
+
+          <div class="grid-2" style="gap: var(--space-6);">
+            <div class="cvms-card">
+              <div class="cvms-card__header"><h2 class="cvms-card__title">Pending Action Queues</h2></div>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+                  <div><strong>Court Proceedings Observers (M-14)</strong><div class="cvms-hint">Compulsory Admin approval before pass issuance</div></div>
+                  <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-03">Review 7</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid var(--border-subtle);">
+                  <div><strong>Employee Verification Requests (M-18)</strong><div class="cvms-hint">Manual verification of original organizational authorization doc</div></div>
+                  <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-08">Review 3</button>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div><strong>Police Account Activations (M-19)</strong><div class="cvms-hint">Gate security officer verification queue</div></div>
+                  <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-10">Review 2</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cvms-card cvms-card--status-danger">
+              <div class="cvms-card__header"><h2 class="cvms-card__title">Operational Alerts &amp; Missing OUT</h2><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-05">Open Live Monitor</button></div>
+              <p style="font-size: var(--text-sm); margin-top:0;"><strong>2 unclosed IN records</strong> from prior session remain flagged inside campus (system never assumes automatic exit). Authorized manual corrections require reason &amp; M-21 audit log.</p>
+              <span class="cvms-badge cvms-badge--success">M-24 CNR Integration: Operational (180ms)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-03: VISITOR MANAGEMENT (M-14) -->
+        <section id="AP-03" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header">
+              <div><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Visitor Management &amp; Approval Queue (M-14)</h1><p class="cvms-card__subtitle">Approving updates M-7 status and triggers configurable M-6 pass generation.</p></div>
+              <span class="cvms-badge cvms-badge--warn">7 Pending Approvals</span>
+            </div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Reference / Pass</th><th>Visitor &amp; Applicant</th><th>Category</th><th>Case Status</th><th>Workflow Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">CVMS-REF-2026-9A41C</td><td>Ananya Sharma</td><td>Others · Court Observer</td><td><span class="cvms-badge cvms-badge--neutral">Case: SC/2026/0891</span></td><td><span class="cvms-badge cvms-badge--info">Under Verification</span></td><td><button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-04">Inspect &amp; Decide</button></td></tr>
+                  <tr><td class="mono">CVP-20261212-8F3K9</td><td>Rajesh Kulkarni <div class="cvms-hint">App: Suresh Kulkarni (On-Behalf)</div></td><td>Litigant · Case Hearing</td><td><span class="cvms-badge cvms-badge--success">Verified CNR</span></td><td><span class="cvms-badge cvms-badge--success">Pass Generated</span></td><td><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-04">View Dossier</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-04: VISITOR DETAIL PAGE (M-14) -->
+        <section id="AP-04" class="proto-screen">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: var(--space-4);">
+            <h1 style="margin:0; font-size: var(--text-h2);">Visitor Application Dossier — <span class="mono">CVMS-REF-2026-9A41C</span></h1>
+            <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-03">Back to Queue</button>
+          </div>
+          <div class="grid-2" style="gap: var(--space-6);">
+            <div class="cvms-card">
+              <div class="cvms-card__header"><h2 class="cvms-card__title">Separated Applicant, Visitor &amp; Case Info</h2><span class="cvms-badge cvms-badge--info">Under Verification</span></div>
+              <div class="pass-meta-grid" style="margin-bottom: var(--space-4);">
+                <div><div class="meta-label">Visitor / Observer</div><div class="meta-val">Ananya Sharma</div></div>
+                <div><div class="meta-label">Category</div><div class="meta-val">Ongoing Court Observer</div></div>
+                <div><div class="meta-label">Case Reference</div><div class="meta-val mono">SC/2026/0891 (Hall 2)</div></div>
+                <div><div class="meta-label">Visit Date</div><div class="meta-val mono">2026-12-12</div></div>
+              </div>
+              <div class="cvms-field" style="margin-bottom: var(--space-4);">
+                <label class="cvms-label">Declared Purpose</label>
+                <div class="cvms-card cvms-card--subtle" style="padding:12px; font-size:var(--text-sm);">Academic law student observation of public criminal trial arguments.</div>
+              </div>
+              <div class="cvms-field" style="margin-bottom: var(--space-4);">
+                <label class="cvms-label">Rejection / Revocation Reason (Required for Reject/Revoke)</label>
+                <input class="cvms-input" type="text" placeholder="Optional for approval; mandatory for rejection...">
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="cvms-btn cvms-btn--success" onclick="alert('Prototype: Approved -> Triggers M-6 Pass Gen + M-7 Update + M-27 Email/SMS + M-21 Audit')">Approve &amp; Issue Pass</button>
+                <button type="button" class="cvms-btn cvms-btn--danger" onclick="alert('Prototype: Rejected -> Updates M-7 + M-27 + M-21 Audit')">Reject Application</button>
+              </div>
+            </div>
+
+            <div class="cvms-card">
+              <div class="cvms-card__header"><h2 class="cvms-card__title">Supporting Document &amp; OCR Diff (M-17 / M-25)</h2><span class="cvms-badge cvms-badge--warn">OCR Not Proof of Authenticity</span></div>
+              <div style="border:1px solid var(--border-default); background:var(--bg-surface-subtle); padding:24px; text-align:center; border-radius:var(--radius-md); margin-bottom: var(--space-4);">
+                <strong>Masked Aadhaar Preview</strong> · <span class="mono">XXXX-XXXX-7791</span><br>
+                <span class="cvms-hint">Served from non-webroot vault (view access logged in M-21)</span>
+              </div>
+              <div class="cvms-table-wrap">
+                <table class="cvms-table">
+                  <thead><tr><th>Field</th><th>OCR Extracted</th><th>User Submitted</th></tr></thead>
+                  <tbody>
+                    <tr><td>Name</td><td>Ananya Sharma</td><td>Ananya Sharma</td></tr>
+                    <tr><td>ID Last 4</td><td class="mono">XXXX-XXXX-7791</td><td class="mono">XXXX-XXXX-7791</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-05: LIVE CAMPUS OCCUPANCY (M-15) -->
+        <section id="AP-05" class="proto-screen">
+          <div class="cvms-alert cvms-alert--warn" style="margin-bottom: var(--space-5);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div><span class="cvms-alert__title">Zero Automatic Exit Assumption Rule</span>A visitor remains counted inside campus whenever a successful IN record has no matching OUT. Exits are NEVER closed automatically; authorized Admin corrections require reason &amp; permanent M-21 audit log.</div>
+          </div>
+
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Live Campus Occupancy Roster (M-15)</h1><span class="cvms-badge cvms-badge--info">34 Currently Inside</span></div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Pass ID</th><th>Visitor Name</th><th>Category</th><th>Entry Time &amp; Gate</th><th>Elapsed Inside</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <td class="mono">CVP-20261211-2K10A</td><td>Mahesh Pawar</td><td>Litigant · Advocate Visit</td><td class="mono">2026-12-11 16:40 · Gate 1</td>
+                    <td><span class="cvms-badge cvms-badge--danger">19h 25m · OVERSTAY</span></td>
+                    <td><button type="button" class="cvms-btn cvms-btn--danger-outline cvms-btn--sm" data-open-modal="manualExitModal">Record Exit Correction</button></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">CVP-20261212-8F3K9</td><td>Rajesh Kulkarni</td><td>Litigant · Case Hearing</td><td class="mono">2026-12-12 12:04 · Gate 1</td>
+                    <td><span class="cvms-badge cvms-badge--success">00h 08m</span></td>
+                    <td><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-open-modal="manualExitModal">Record Exit Correction</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-06: ENTRY/EXIT RECORDS & ALL POLICE SCAN HISTORY (M-16) -->
+        <section id="AP-06" class="proto-screen" data-tab-container>
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Entry / Exit Records &amp; All Police Scan Histories (M-16)</h1></div>
+            <div class="cvms-tabs" role="tablist">
+              <button type="button" class="cvms-tab is-active" data-tab-target="tabMovements">Entry &amp; Exit Movement Pairs</button>
+              <button type="button" class="cvms-tab" data-tab-target="tabAllScans">All Police Officers' Scan History</button>
+            </div>
+            <div id="tabMovements" data-tab-panel>
+              <div class="cvms-table-wrap">
+                <table class="cvms-table">
+                  <thead><tr><th>Pass ID</th><th>Visitor</th><th>Entry (IN)</th><th>Exit (OUT)</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">CVP-20261212-4A11B</td><td>Ananya Sharma</td><td class="mono">10:15 · Gate 1</td><td class="mono">12:05 · Gate 1</td><td><span class="cvms-badge cvms-badge--info">EXITED</span></td></tr>
+                    <tr><td class="mono">CVP-20261211-9Z01M</td><td>Kiran Kale</td><td class="mono">11:10 · Gate 2</td><td class="mono">17:50 · Admin</td><td><span class="cvms-badge cvms-badge--warn">MANUALLY CLOSED (M-15)</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div id="tabAllScans" data-tab-panel style="display:none;">
+              <div class="cvms-table-wrap">
+                <table class="cvms-table">
+                  <thead><tr><th>Time</th><th>Police Officer</th><th>Pass ID</th><th>Direction</th><th>Outcome / Reason</th></tr></thead>
+                  <tbody>
+                    <tr><td class="mono">12:05:44</td><td>SI Vikram Verma (POL-4108)</td><td class="mono">CVP-20261212-4A11B</td><td>OUT</td><td><span class="cvms-badge cvms-badge--success">SUCCESS</span></td></tr>
+                    <tr><td class="mono">11:51:10</td><td>HC Ramesh Nair (POL-3912)</td><td class="mono">CVP-20261210-1C88D</td><td>REJECTED</td><td><span class="cvms-badge cvms-badge--danger">FAILED · EXPIRED</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-07: DOCUMENT MANAGEMENT (M-17) -->
+        <section id="AP-07" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Document Management &amp; Secure Vault (M-17)</h1><span class="cvms-badge cvms-badge--neutral">All Views Audit-Logged</span></div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Doc ID</th><th>Scope &amp; Owner</th><th>Document Type</th><th>OCR Status</th><th>Verification</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">DOC-9012</td><td>Visitor · Ananya Sharma</td><td>Masked Aadhaar</td><td><span class="cvms-badge cvms-badge--success">Extracted</span></td><td><span class="cvms-badge cvms-badge--warn">Pending Admin Visual Check</span></td><td><button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-04">Inspect</button></td></tr>
+                  <tr><td class="mono">DOC-9015</td><td>Employee · Prakash Joshi</td><td>Original Org Auth Doc</td><td>N/A</td><td><span class="cvms-badge cvms-badge--warn">Pending Manual Verify</span></td><td><button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-09">Inspect in M-18</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-08 / AP-09: EMPLOYEE MANAGEMENT & VERIFICATION (M-18) -->
+        <section id="AP-08" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Employee Management (M-18)</h1><span class="cvms-badge cvms-badge--warn">3 Pending Original Doc Verification</span></div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Emp Code</th><th>Name &amp; Designation</th><th>Department</th><th>Auth Doc Ref</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">CRT-EMP-402</td><td>Prakash Joshi · Judicial Clerk</td><td>Filing Registry</td><td class="mono">AUTH/REG/2026/88</td><td><span class="cvms-badge cvms-badge--warn">Pending Verification</span></td><td><button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-09">Verify &amp; Decide</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="AP-09" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Employee Authorization Document Verification (M-18)</h1><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-08">Back</button></div>
+            <div class="grid-2" style="gap: var(--space-6);">
+              <div style="border:1px solid var(--border-default); background:var(--bg-surface-subtle); padding:28px; border-radius:var(--radius-md); text-align:center;">
+                <strong>Original Organizational Authorization Document</strong>
+                <div class="mono" style="margin:8px 0;">Ref: AUTH/REG/2026/88</div>
+                <p class="cvms-hint">Inspect signed court registry letter before enabling approval.</p>
+              </div>
+              <div>
+                <p style="margin-top:0;"><strong>Employee:</strong> Prakash Joshi (<span class="mono">CRT-EMP-402</span>) — Filing Registry</p>
+                <label class="cvms-check" style="margin-bottom: var(--space-4);">
+                  <input type="checkbox" id="empOrigDocVerify">
+                  <span><strong>I confirm</strong> I have manually verified the original organizational authorization document.</span>
+                </label>
+                <div class="cvms-field" style="margin-bottom: var(--space-4);"><label class="cvms-label">Admin Verification Remarks</label><input class="cvms-input" type="text" placeholder="Required on rejection..."></div>
+                <div style="display:flex; gap:10px;">
+                  <button type="button" id="btnApproveEmployee" class="cvms-btn cvms-btn--success" disabled onclick="alert('Prototype: Employee Account Activated & Audited in M-21')">Approve Employee</button>
+                  <button type="button" class="cvms-btn cvms-btn--danger" onclick="alert('Prototype: Employee Registration Rejected & Notified')">Reject</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-10 / AP-11: POLICE MANAGEMENT & APPROVAL (M-19) -->
+        <section id="AP-10" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Police Account Management (M-19)</h1><span class="cvms-badge cvms-badge--warn">2 Pending Activation</span></div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Badge ID</th><th>Officer &amp; Rank</th><th>Unit</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">POL-4219</td><td>Constable A. Deshmukh</td><td>Security Platoon B</td><td><span class="cvms-badge cvms-badge--warn">Pending Verification</span></td><td><button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" data-go-screen="AP-11">Verify &amp; Activate</button></td></tr>
+                  <tr><td class="mono">POL-4108</td><td>SI Vikram Verma</td><td>Main Gate 1</td><td><span class="cvms-badge cvms-badge--success">ACTIVE</span></td><td><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-06">Scan History</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="AP-11" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Police Account Approval — POL-4219 (M-19)</h1><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-go-screen="AP-10">Back</button></div>
+            <p><strong>Officer:</strong> Constable A. Deshmukh · <strong>Unit:</strong> Security Platoon B · <strong>Status:</strong> <span class="cvms-badge cvms-badge--warn">PENDING_VERIFICATION</span></p>
+            <div class="cvms-field" style="max-width:360px; margin-bottom: var(--space-4);"><label class="cvms-label">Verification / Rejection Notes</label><input class="cvms-input" type="text" placeholder="Verified service roster..."></div>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="cvms-btn cvms-btn--success" onclick="alert('Prototype: Officer POL-4219 Activated -> Can now login to M-8')">Approve &amp; Activate Officer</button>
+              <button type="button" class="cvms-btn cvms-btn--danger">Reject Request</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-12: REPORTS & ANALYTICS (M-20) -->
+        <section id="AP-12" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header">
+              <div><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Reports &amp; Analytics (M-20)</h1><p class="cvms-card__subtitle">Campus footfall, CNR fallback rates, overstays &amp; all-officer scan metrics.</p></div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" onclick="window.print()">Print Report</button>
+                <button type="button" class="cvms-btn cvms-btn--primary cvms-btn--sm" onclick="alert('Prototype: Streams sanitized CSV & records export in M-21')">Export CSV</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="kpi-card"><div class="meta-label">Monthly Campus Visits</div><div class="kpi-card__value">4,892</div><span class="cvms-badge cvms-badge--success">94.2% Official CNR Verified</span></div>
+              <div class="kpi-card"><div class="meta-label">Average Campus Stay</div><div class="kpi-card__value">01h 42m</div><span class="cvms-badge cvms-badge--info">Valid IN/OUT Pairs Only</span></div>
+              <div class="kpi-card"><div class="meta-label">Failed Gate Scans</div><div class="kpi-card__value">3.1%</div><span class="cvms-badge cvms-badge--warn">Top: Expired Pass</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-13: AUDIT LOGS (M-21) -->
+        <section id="AP-13" class="proto-screen">
+          <div class="cvms-alert cvms-alert--info" style="margin-bottom: var(--space-4);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <div><span class="cvms-alert__title">Append-Only Immutable Audit Ledger (M-21)</span>Edit and Delete operations are blocked in both UI and PostgreSQL privileges.</div>
+          </div>
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">System Audit Logs</h1></div>
+            <div class="cvms-table-wrap">
+              <table class="cvms-table">
+                <thead><tr><th>Timestamp</th><th>Actor</th><th>Action Type</th><th>Target</th><th>Details</th></tr></thead>
+                <tbody>
+                  <tr><td class="mono">2026-12-12 11:58:02</td><td>Admin (ADM-01)</td><td><span class="cvms-badge cvms-badge--warn">OCCUPANCY_CORRECTION</span></td><td class="mono">MOV-4910</td><td><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-open-modal="auditDiffDrawer">View Before/After Diff</button></td></tr>
+                  <tr><td class="mono">2026-12-12 11:15:40</td><td>Admin (ADM-01)</td><td><span class="cvms-badge cvms-badge--success">POLICE_ACTIVATED</span></td><td class="mono">POL-4108</td><td><button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-open-modal="auditDiffDrawer">View Diff</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- AP-14: SYSTEM SETTINGS (M-22) -->
+        <section id="AP-14" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">System Settings (M-22)</h1><span class="cvms-badge cvms-badge--brass">M-6 Rules Configurable Pending Mentor</span></div>
+            <div class="grid-2" style="margin-bottom: var(--space-5);">
+              <div class="cvms-field"><label class="cvms-label">M-6 Pass Issuance Mode (Provisional)</label><select class="cvms-select"><option>Auto-Generate After Validation (Excl. Court Observers)</option><option>Require Admin Approval for All Categories</option></select></div>
+              <div class="cvms-field"><label class="cvms-label">Same-Day Pass Re-Entry Policy (PM-003)</label><select class="cvms-select"><option>Single Visit Only (1 IN + 1 OUT)</option><option>Allow Multiple Same-Day Re-Entries</option></select></div>
+              <div class="cvms-field"><label class="cvms-label">Campus Operating Hours</label><input class="cvms-input mono" type="text" value="09:30 - 17:30"></div>
+              <div class="cvms-field"><label class="cvms-label">Never Auto-Close Missing OUT (Finalized Rule)</label><input class="cvms-input cvms-input--locked" type="text" value="LOCKED: Manual Admin Correction + M-21 Audit Required" readonly></div>
+            </div>
+            <button type="button" class="cvms-btn cvms-btn--primary" onclick="alert('Prototype: Configuration saved & old-vs-new diff recorded in M-21')">Save Configuration</button>
+          </div>
+        </section>
+
+        <!-- AP-15: SERVICE HEALTH -->
+        <section id="AP-15" class="proto-screen">
+          <div class="cvms-card">
+            <div class="cvms-card__header"><h1 class="cvms-card__title" style="font-size: var(--text-h2);">Core Service &amp; Notification Health (M-24–M-28)</h1></div>
+            <div class="grid-3">
+              <div class="kpi-card"><div class="meta-label">PostgreSQL &amp; Vault</div><div class="kpi-card__value" style="font-size:1.25rem;">HEALTHY</div><span class="cvms-badge cvms-badge--success">ACID &amp; Locks OK</span></div>
+              <div class="kpi-card"><div class="meta-label">M-24 CNR Adapter</div><div class="kpi-card__value" style="font-size:1.25rem;">ONLINE</div><span class="cvms-badge cvms-badge--success">180ms avg</span></div>
+              <div class="kpi-card"><div class="meta-label">M-27 Notification Queue</div><div class="kpi-card__value" style="font-size:1.25rem;">0 FAILED</div><span class="cvms-badge cvms-badge--info">All Sent</span></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- M-15 AUTHORIZED OCCUPANCY CORRECTION MODAL -->
+  <div id="manualExitModal" class="cvms-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="cvms-modal">
+      <div class="cvms-card__header">
+        <h2 id="modalTitle" class="cvms-card__title">Authorized Campus Exit Correction (M-15)</h2>
+        <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-close-modal>Close</button>
+      </div>
+      <div class="cvms-alert cvms-alert--danger" style="margin-bottom: var(--space-4);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div><span class="cvms-alert__title">Mandatory Immutable Audit Log</span>This manual correction records old/new state, reason, timestamp, and Admin ID permanently in M-21.</div>
+      </div>
+      <div class="cvms-field" style="margin-bottom: var(--space-3);"><label class="cvms-label">Verified Exit Date &amp; Time *</label><input class="cvms-input mono" type="datetime-local" value="2026-12-11T17:45"></div>
+      <div class="cvms-field" style="margin-bottom: var(--space-3);"><label class="cvms-label">Correction Reason *</label><select class="cvms-select"><option>Visitor Left Without Gate Exit Scan</option><option>Gate Power / Scanner Outage</option><option>Medical / Emergency Evacuation</option></select></div>
+      <div class="cvms-field" style="margin-bottom: var(--space-4);"><label class="cvms-label">Justification Notes *</label><textarea class="cvms-textarea" placeholder="Document verification basis..."></textarea></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="cvms-btn cvms-btn--secondary" data-close-modal>Cancel</button>
+        <button type="button" class="cvms-btn cvms-btn--danger" data-close-modal onclick="alert('Prototype: Closed open IN atomically + wrote M-21 Audit Log')">Commit Audited Correction</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- M-21 AUDIT DIFF SLIDE-OVER DRAWER -->
+  <div id="auditDiffDrawer" class="cvms-drawer-wrap" role="dialog" aria-modal="true" aria-label="Audit Before After Diff">
+    <div class="cvms-drawer">
+      <div class="cvms-card__header">
+        <h2 class="cvms-card__title">Audit Record JSON Diff (M-21)</h2>
+        <button type="button" class="cvms-btn cvms-btn--secondary cvms-btn--sm" data-close-modal>Close</button>
+      </div>
+      <p class="cvms-hint">Actor: Admin (ADM-01) · IP: <span class="mono">10.12.0.4</span> · Timestamp: <span class="mono">2026-12-12 11:58:02</span></p>
+      <div class="cvms-alert cvms-alert--danger" style="margin-bottom: var(--space-3);">
+        <div><span class="cvms-alert__title">Before State</span><code class="mono">{"movement_status":"INSIDE","exit_at":null}</code></div>
+      </div>
+      <div class="cvms-alert cvms-alert--success">
+        <div><span class="cvms-alert__title">After State</span><code class="mono">{"movement_status":"MANUALLY_CLOSED","exit_at":"2026-12-11T17:45:00","reason":"VISITOR_LEFT_WITHOUT_SCAN"}</code></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/prototype-ui.js"></script>
+</body>
+</html>
